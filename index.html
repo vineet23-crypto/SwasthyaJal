@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwasthyaJal - Water Health Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2196F3">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation Header -->
+        <header class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>SwasthyaJal</h1>
+                    <span class="tagline" data-translate="tagline">Water Health Monitor</span>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" onclick="showSection('dashboard')" data-translate="dashboard">Dashboard</button>
+                    <button class="nav-btn" onclick="showSection('report')" data-translate="report">Report Symptoms</button>
+                    <button class="nav-btn" onclick="showSection('alerts')" data-translate="alerts">Alerts</button>
+                    <button class="nav-btn" onclick="showSection('telemedicine')" data-translate="telemedicine">Telemedicine</button>
+                </nav>
+                <div class="nav-controls">
+                    <select id="languageSelect" onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="as">অসমীয়া</option>
+                        <option value="bn">বাংলা</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                    <button id="offlineIndicator" class="offline-indicator">
+                        <span class="indicator-dot online"></span>
+                        <span data-translate="online">Online</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-header">
+                    <h2 data-translate="dashboard_title">Health Dashboard</h2>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalReports">0</div>
+                            <div class="stat-label" data-translate="total_reports">Total Reports</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="activeAlerts">0</div>
+                            <div class="stat-label" data-translate="active_alerts">Active Alerts</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="riskAreas">0</div>
+                            <div class="stat-label" data-translate="risk_areas">Risk Areas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="map-container">
+                        <h3 data-translate="risk_map">Risk Assessment Map</h3>
+                        <div id="map" class="map"></div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <span class="legend-color low-risk"></span>
+                                <span data-translate="low_risk">Low Risk</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color medium-risk"></span>
+                                <span data-translate="medium_risk">Medium Risk</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color high-risk"></span>
+                                <span data-translate="high_risk">High Risk</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-reports">
+                        <h3 data-translate="recent_reports">Recent Reports</h3>
+                        <div id="reportsList" class="reports-list">
+                            <!-- Reports will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Report Symptoms Section -->
+            <section id="report" class="section">
+                <div class="report-header">
+                    <h2 data-translate="report_symptoms">Report Symptoms</h2>
+                    <p data-translate="report_description">Help us track water-related health issues in your community</p>
+                </div>
+                
+                <form id="symptomForm" class="symptom-form">
+                    <div class="form-group">
+                        <label for="location" data-translate="location">Location</label>
+                        <input type="text" id="location" name="location" placeholder="Enter location or search for places" required autocomplete="off">
+                        <button type="button" id="getLocationBtn" class="location-btn" data-translate="get_location">Get Current Location</button>
+                        <small class="location-help">Type to search for places or click "Get Current Location" to auto-detect</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-translate="symptoms">Symptoms (Select all that apply)</label>
+                        <div class="symptom-checkboxes">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="symptoms" value="diarrhea">
+                                <span data-translate="diarrhea">Diarrhea</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="symptoms" value="vomiting">
+                                <span data-translate="vomiting">Vomiting</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="symptoms" value="fever">
+                                <span data-translate="fever">Fever</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="symptoms" value="stomach_pain">
+                                <span data-translate="stomach_pain">Stomach Pain</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="symptoms" value="dehydration">
+                                <span data-translate="dehydration">Dehydration</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="symptoms" value="nausea">
+                                <span data-translate="nausea">Nausea</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description" data-translate="description">Additional Description</label>
+                        <textarea id="description" name="description" placeholder="Describe the symptoms in detail"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="waterSource" data-translate="water_source">Water Source</label>
+                        <select id="waterSource" name="waterSource" required>
+                            <option value="" data-translate="select_source">Select water source</option>
+                            <option value="well" data-translate="well">Well</option>
+                            <option value="river" data-translate="river">River</option>
+                            <option value="pond" data-translate="pond">Pond</option>
+                            <option value="tube_well" data-translate="tube_well">Tube Well</option>
+                            <option value="municipal" data-translate="municipal">Municipal Supply</option>
+                            <option value="other" data-translate="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="voice-input-section">
+                        <button type="button" id="voiceBtn" class="voice-btn">
+                            <span class="mic-icon">🎤</span>
+                            <span data-translate="voice_input">Record Voice Message</span>
+                        </button>
+                        <div id="voiceStatus" class="voice-status"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn" data-translate="submit_report">Submit Report</button>
+                        <button type="button" id="emergencyBtn" class="emergency-btn" data-translate="emergency">Emergency SOS</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Alerts Section -->
+            <section id="alerts" class="section">
+                <div class="alerts-header">
+                    <h2 data-translate="health_alerts">Health Alerts</h2>
+                    <div class="alert-controls">
+                        <button id="enableNotifications" class="notification-btn" data-translate="enable_notifications">Enable Notifications</button>
+                    </div>
+                </div>
+                
+                <div id="alertsList" class="alerts-list">
+                    <!-- Alerts will be dynamically loaded here -->
+                </div>
+                
+                <div class="health-tips">
+                    <h3 data-translate="health_tips">Health Tips</h3>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <h4 data-translate="water_safety">Water Safety</h4>
+                            <p data-translate="water_safety_tip">Always boil water for at least 1 minute before drinking. Use water purification tablets if boiling is not possible.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4 data-translate="hygiene">Personal Hygiene</h4>
+                            <p data-translate="hygiene_tip">Wash hands frequently with soap and clean water, especially before eating and after using the toilet.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4 data-translate="symptoms_watch">Watch for Symptoms</h4>
+                            <p data-translate="symptoms_watch_tip">Monitor for diarrhea, vomiting, fever, and stomach pain. Seek medical help if symptoms persist or worsen.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Telemedicine Section -->
+            <section id="telemedicine" class="section">
+                <div class="telemedicine-header">
+                    <h2 data-translate="telemedicine_title">Telemedicine Support</h2>
+                    <p data-translate="telemedicine_description">Connect with healthcare professionals for medical consultation</p>
+                </div>
+                
+                <div class="telemedicine-options">
+                    <div class="consultation-card">
+                        <h3 data-translate="video_consultation">Video Consultation</h3>
+                        <p data-translate="video_consultation_desc">Connect with doctors via video call</p>
+                        <button class="consultation-btn" onclick="startVideoConsultation()" data-translate="start_video">Start Video Call</button>
+                    </div>
+                    
+                    <div class="consultation-card">
+                        <h3 data-translate="chat_consultation">Chat Consultation</h3>
+                        <p data-translate="chat_consultation_desc">Text-based consultation with medical professionals</p>
+                        <button class="consultation-btn" onclick="startChatConsultation()" data-translate="start_chat">Start Chat</button>
+                    </div>
+                    
+                    <div class="consultation-card">
+                        <h3 data-translate="emergency_contact">Emergency Contact</h3>
+                        <p data-translate="emergency_contact_desc">Immediate assistance for medical emergencies</p>
+                        <button class="emergency-consultation-btn" onclick="emergencyContact()" data-translate="call_emergency">Call Emergency</button>
+                    </div>
+                </div>
+                
+                <div class="medical-history">
+                    <h3 data-translate="medical_history">Medical History</h3>
+                    <div id="medicalHistoryList" class="history-list">
+                        <!-- Medical history will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Offline Storage Indicator -->
+    <div id="offlineNotification" class="offline-notification">
+        <span data-translate="offline_mode">You are in offline mode. Data will sync when connection is restored.</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

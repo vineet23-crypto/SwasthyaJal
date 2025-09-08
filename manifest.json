@@ -1,0 +1,26 @@
+{
+    "name": "SwasthyaJal - Water Health Monitor",
+    "short_name": "SwasthyaJal",
+    "description": "Water-borne disease detection and prevention platform for rural northeast India",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#2196F3",
+    "theme_color": "#2196F3",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9IiMyMTk2RjMiLz48cGF0aCBkPSJNOTYgNDBDMTI0LjcxOSA0MCA5NiA2NCA5NiA5NkM5NiAxMjggMTI0LjcxOSAxNTIgOTYgMTUyQzY3LjI4MSAxNTIgOTYgMTI4IDk2IDk2Qzk2IDY0IDY3LjI4MSA0MCA5NiA0MFoiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTQ4IDk2QzQ4IDEyOCA3Mi43MTkgMTUyIDk2IDE1MkMxMTkuMjgxIDE1MiAxNDQgMTI4IDE0NCA5NkMxNDQgNjQgMTE5LjI4MSA0MCA5NiA0MEM3Mi43MTkgNDAgNDggNjQgNDggOTZaTTk2IDQ4Qzg4IDQ4IDcyIDU2IDcyIDk2Qzc2IDE2IDEwNCA1NiAxMjAgOTZDMTIwIDEzNiA4OCAxNDQgOTYgMTQ0QzEwNCAxNDQgMTIwIDEzNiAxMjAgOTZDMTIwIDU2IDEwNCAxNiA3MiA5NkM3MiA1NiA4OCA0OCA5NiA0OFoiIGZpbGw9IndoaXRlIi8+PC9zdmc+",
+            "sizes": "192x192",
+            "type": "image/svg+xml"
+        },
+        {
+            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiMyMTk2RjMiLz48cGF0aCBkPSJNMjU2IDEwNkMzMzIuMjU2IDEwNiAyNTYgMTcwIDI1NiAyNTZDMjU2IDM0MiAzMzIuMjU2IDQwNiAyNTYgNDA2QzE3OS43NDQgNDA2IDI1NiAzNDIgMjU2IDI1NkMyNTYgMTcwIDE3OS43NDQgMTA2IDI1NiAxMDZaIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik0xMjggMjU2QzEyOCAzNDIgMTk0LjE1IDQwNiAyNTYgNDA2QzMxNy44NSA0MDYgMzg0IDM0MiAzODQgMjU2QzM4NCAxNzAgMzE3Ljg1IDEwNiAyNTYgMTA2QzE5NC4xNSAxMDYgMTI4IDE3MCAxMjggMjU2Wk0yNTYgMTI4QzIzNS4yIDEyOCAxOTIgMTQ5IDMyIDI1NkMxOTIgMzYzIDIzNS4yIDM4NCAyNTYgMzg0QzI3Ni44IDM4NCAzMjAgMzYzIDMyMCAyNTZDMzIwIDE0OSAyNzYuOCAxMjggMjU2IDEyOFoiIGZpbGw9IndoaXRlIi8+PC9zdmc+",
+            "sizes": "512x512",
+            "type": "image/svg+xml"
+        }
+    ],
+    "categories": ["health", "medical", "utilities"],
+    "lang": "en",
+    "scope": "/",
+    "prefer_related_applications": false
+}
